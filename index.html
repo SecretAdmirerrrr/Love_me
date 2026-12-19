@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d16">
+  <title>A Little Birthday Surprise</title>
+  <style>
+    :root {
+      --bg: #100d16;
+      --panel: rgba(31, 24, 38, .88);
+      --pink: #f1a9c8;
+      --muted: #c8b9c9;
+      --gold: #e9c995;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #fff7fb;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(151, 78, 120, .22), transparent 34%),
+        radial-gradient(ellipse at 85% 80%, rgba(105, 74, 139, .20), transparent 38%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    .stars { position: fixed; inset: 0; pointer-events: none; opacity: .55;
+      background-image: radial-gradient(#fff 1px, transparent 1px), radial-gradient(#f1a9c8 1px, transparent 1px);
+      background-size: 83px 83px, 127px 127px; background-position: 0 0, 39px 61px;
+    }
+    main { width: min(680px, calc(100% - 32px)); margin: 0 auto; padding: 64px 0 48px; position: relative; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .22em; font: 11px/1.5 Arial, sans-serif; }
+    h1 { font-size: clamp(2.5rem, 10vw, 4.5rem); line-height: 1.03; font-weight: 400; margin: 18px 0 12px; }
+    h1 span { color: var(--pink); font-style: italic; }
+    .intro { color: var(--muted); font: 15px/1.8 Arial, sans-serif; max-width: 440px; }
+    .button {
+      border: 1px solid rgba(241,169,200,.65); background: linear-gradient(135deg, #e9a8c5, #c98bb7);
+      color: #211321; padding: 14px 23px; border-radius: 999px; cursor: pointer;
+      font: 600 14px Arial, sans-serif; margin-top: 24px; box-shadow: 0 8px 30px rgba(201,139,183,.18);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(201,139,183,.3); }
+    .letter { display: none; margin-top: 38px; padding: clamp(22px, 5vw, 38px); border: 1px solid rgba(241,169,200,.25);
+      border-radius: 22px; background: var(--panel); box-shadow: 0 22px 80px rgba(0,0,0,.28); animation: rise .7s ease both; }
+    .letter.show { display: block; }
+    .letter p { color: #f5eaf1; font-size: 16px; line-height: 1.9; margin: 0 0 18px; }
+    .letter .signoff { color: var(--pink); font-style: italic; margin-bottom: 0; }
+    .rule { height: 1px; background: linear-gradient(90deg, transparent, rgba(241,169,200,.55), transparent); margin: 26px 0; }
+    .bracelet-wrap { display: flex; justify-content: center; margin: 24px 0 30px; }
+    .bracelet { width: 116px; height: 116px; border: 12px double #17171c; border-radius: 50%; transform: rotate(-25deg);
+      box-shadow: inset 0 0 0 3px #45434a, 0 0 0 1px #77717a, 0 12px 25px rgba(0,0,0,.35); position: relative; }
+    .bracelet:before { content:""; position:absolute; left: 39px; top:-10px; width:14px; height:112px; border-left:3px solid #5b555d; border-right:3px solid #5b555d; }
+    .clasp { position:absolute; width:23px; height:31px; border-radius:6px; background:linear-gradient(90deg,#4c4b52,#17171c,#68656c); right:-13px; top:30px; border:1px solid #77727a; }
+    .twist { color: var(--gold) !important; font-style: italic; }
+    footer { color: #897c8d; font: 11px Arial, sans-serif; text-align: center; margin-top: 30px; letter-spacing: .08em; }
+    @keyframes rise { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main>
+    <div class="eyebrow">A little birthday surprise</div>
+    <h1>Heyy,<br><span>Birthday Boy...</span></h1>
+    <p class="intro">Oru small surprise undu. Open cheythu nokku... 🌷</p>
+    <button class="button" id="openBtn" type="button" aria-expanded="false" aria-controls="letter">Open your surprise ♥</button>
+
+    <article class="letter" id="letter">
+      <p>Heyy...</p>
+
+      <p>Ith aaru enn ariyanam enn undavum alle? 😂</p>
+
+      <p>Actually njan KMCT-il thanne padikkunna oru student aanu. Ninne kure naalayi notice cheyyunnund... but direct vannu samsarikkan oru courage kittiyittilla.</p>
+
+      <p>Ninne first kandappo thonniya oru curiosity pinne eppozho oru small crush aayi maari. Maybe ninakku enne ariyillaayirikkum, but that's okay. Ninne campus-il kaanumbol oru special happiness und.</p>
+
+      <p>Pinne ninte address enikku kittiyath ninte oru friend vazhiyaanu. Don't worry, njan stalker onnum alla ketto! 😂</p>
+
+      <p>Anyway, oru small gift ayachittund Amazon vazhi. Oru leather wrist band aanu. Valya gift onnum alla, but kandappo ninakku nallathayirikkum ennu thonni.</p>
+
+      <p>Pinne, gift kurachu late aayittu ethunnathil sorry ketto... actually ninte birthday aanennu njan arinjath thanne ninte birthday day-il aanu! 😂 Amazon delivery aayathukond kurachu time eduthu. Belated happy birthday! ❤️</p>
+
+      <p>Please accept cheyyanam. Ithinte pinnil oru secret admirer undennu mathram orthal mathi. ❤️</p>
+
+      <p>Who knows... maybe oru divasam njan thanne vannu introduce cheyyum.</p>
+
+      <div class="rule"></div>
+      <div class="bracelet-wrap" aria-label="A simple illustration of a black bracelet" role="img">
+        <div class="bracelet"><div class="clasp"></div></div>
+      </div>
+      <p class="twist">Pinne, ente kayyilum ithupole thanne oru wristband undu! Chilappol athu kandaal enne kandupidikkan pattiyalo? 😉</p>
+
+      <p class="signoff">Until then,<br>Someone from KMCT who secretly smiles when she sees you. 🌷</p>
+    </article>
+    <footer>MADE WITH A LITTLE COURAGE · AND A LITTLE MYSTERY</footer>
+  </main>
+  <script>
+    const button = document.getElementById('openBtn');
+    const letter = document.getElementById('letter');
+    button.addEventListener('click', () => {
+      const isOpen = letter.classList.toggle('show');
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.textContent = isOpen ? 'Hide the letter' : 'Open your surprise ♥';
+      if (isOpen) letter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
